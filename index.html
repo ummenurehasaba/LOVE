@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Do You Love Me? ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            padding: 40px 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .heart {
+            font-size: 80px;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: white;
+            font-size: 38px;
+            margin: 15px 0;
+        }
+
+        p {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #yes {
+            background: #4CAF50;
+            color: white;
+        }
+
+        #yes:hover {
+            transform: scale(1.1);
+        }
+
+        #no {
+            background: #ff4757;
+            color: white;
+            position: relative;
+        }
+
+        #message {
+            margin-top: 25px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        .floating-heart {
+            position: fixed;
+            font-size: 30px;
+            animation: floatUp 3s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 30px;
+            }
+
+            .heart {
+                font-size: 65px;
+            }
+
+            .buttons {
+                gap: 10px;
+            }
+
+            button {
+                padding: 12px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heart">❤️</div>
+
+        <h1>I Love You 🥺</h1>
+
+        <p>Do you love me too? 👀</p>
+
+        <div class="buttons">
+
+            <button id="yes">
+                YES ❤️
+            </button>
+
+            <button id="no">
+                NO 😭
+            </button>
+
+        </div>
+
+        <div id="message">
+            Choose carefully... 👀
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const yesButton = document.getElementById("yes");
+        const noButton = document.getElementById("no");
+        const message = document.getElementById("message");
+
+        const funnyMessages = [
+            "Are you sure? 👀",
+            "Think again 😭",
+            "Wrong button 😂",
+            "Nice try!",
+            "NO is running away 🏃‍♂️💨",
+            "Maybe YES? 🥺",
+            "That button doesn't work 😌",
+            "You have only ONE correct answer 😂❤️"
+        ];
+
+        let index = 0;
+
+
+        // YES button
+        yesButton.addEventListener("click", function() {
+
+            document.querySelector(".container").innerHTML = `
+                <div class="heart">💖</div>
+
+                <h1>YAYYYYY! 😭❤️</h1>
+
+                <p>
+                    I KNEW IT! 🥹✨
+                    <br><br>
+                    Best answer ever! 💕
+                </p>
+            `;
+
+            createHearts();
+        });
+
+
+        // NO button escapes
+        function moveNoButton() {
+
+            const maxX =
+                window.innerWidth - noButton.offsetWidth - 20;
+
+            const maxY =
+                window.innerHeight - noButton.offsetHeight - 20;
+
+            const randomX =
+                Math.random() * maxX;
+
+            const randomY =
+                Math.random() * maxY;
+
+            noButton.style.position = "fixed";
+
+            noButton.style.left = randomX + "px";
+
+            noButton.style.top = randomY + "px";
+
+            message.innerText = funnyMessages[index];
+
+            index++;
+
+            if (index >= funnyMessages.length) {
+                index = 0;
+            }
+        }
+
+
+        // Desktop
+        noButton.addEventListener(
+            "mouseover",
+            moveNoButton
+        );
+
+
+        // Mobile
+        noButton.addEventListener(
+            "touchstart",
+            function(event) {
+
+                event.preventDefault();
+
+                moveNoButton();
+
+            }
+        );
+
+
+        // Floating hearts
+        function createHearts() {
+
+            const hearts = [
+                "❤️",
+                "💖",
+                "💕",
+                "💗",
+                "💓",
+                "✨"
+            ];
+
+            for (let i = 0; i < 40; i++) {
+
+                const heart =
+                    document.createElement("div");
+
+                heart.className =
+                    "floating-heart";
+
+                heart.innerText =
+                    hearts[
+                        Math.floor(
+                            Math.random() * hearts.length
+                        )
+                    ];
+
+                heart.style.left =
+                    Math.random() * 100 + "vw";
+
+                heart.style.bottom =
+                    "-50px";
+
+                heart.style.animationDuration =
+                    (2 + Math.random() * 3) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
